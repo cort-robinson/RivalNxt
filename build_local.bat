@@ -23,15 +23,6 @@ if not exist "src-tauri" (
     exit /b 1
 )
 
-REM Optional developer tool; not a build dependency. It printed "'graphify' is
-REM not recognized" on every build of a machine that does not have it, two
-REM lines above the output anyone actually reads.
-where graphify >nul 2>&1
-if %ERRORLEVEL% EQU 0 (
-    echo Updating Graphify knowledge graph...
-    graphify update .
-)
-
 REM ============================================================================
 REM Pin the interpreter to the project virtualenv.
 REM
